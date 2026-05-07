@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "Talabalar turar joyidagi xona",
+      "type": "object",
+      "properties": {
+        "number": { "type": "string" },
+        "floor": { "type": "number" },
+        "capacity": { "type": "number" },
+        "occupiedCount": { "type": "number" },
+        "gender": { "type": "string", "enum": ["male", "female", "mixed"] },
+        "type": { "type": "string", "enum": ["standard", "premium"] }
+      },
+      "required": ["number", "floor", "capacity", "gender"]
+    },
+    "Bed": {
+      "title": "Bed",
+      "description": "Xonadagi o'rin",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "status": { "type": "string", "enum": ["available", "occupied", "maintenance"] }
+      },
+      "required": ["roomId", "status"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "TTJda yashovchi talaba",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "faculty": { "type": "string" },
+        "course": { "type": "number" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "roomId": { "type": "string" },
+        "bedId": { "type": "string" }
+      },
+      "required": ["fullName", "faculty", "course", "email"]
+    },
+    "InventoryItem": {
+      "title": "Inventory Item",
+      "description": "Xona yoki umumiy foydalanishdagi jihoz",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "roomId": { "type": "string" },
+        "condition": { "type": "string", "enum": ["good", "needs_repair", "broken"] },
+        "lastChecked": { "type": "string", "format": "date-time" },
+        "qrCode": { "type": "string" }
+      },
+      "required": ["name", "roomId", "condition"]
+    },
+    "MaintenanceTicket": {
+      "title": "Maintenance Ticket",
+      "description": "Nosozliklar haqida ariza",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "roomId", "description", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "rooms": {
+      "schema": "Room",
+      "description": "Xonalar ro'yxati"
+    },
+    "beds": {
+      "schema": "Bed",
+      "description": "O'rinlar ro'yxati"
+    },
+    "students": {
+      "schema": "Student",
+      "description": "Talabalar ma'lumotlar bazasi"
+    },
+    "inventory": {
+      "schema": "InventoryItem",
+      "description": "Inventarizatsiya nazorati"
+    },
+    "tickets": {
+      "schema": "MaintenanceTicket",
+      "description": "Xizmat ko'rsatish arizalari"
+    }
+  }
+}

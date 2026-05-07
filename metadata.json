@@ -1,0 +1,13 @@
+{
+  "name": "Hostel-Control ERP",
+  "description": "Talabalar turar joyi resurslarini boshqarish, xonalar fondini optimallashtirish va moddiy javobgarlikni nazorat qilish tizimi.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "REALTIME_DASHBOARD",
+    "INVENTORY_MANAGEMENT",
+    "ROOM_OPTIMIZATION"
+  ]
+}
+
